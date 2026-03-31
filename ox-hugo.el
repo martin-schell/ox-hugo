@@ -3535,6 +3535,7 @@ their Hugo site's config."
                              (format "<a id=\"%s\"></a>\n" src-ref)
                            ""))
              (caption (org-export-get-caption src-block))
+             (filename (cdr (assoc :filename parameters)))
              (caption-html (if (not caption)
                                ""
                              (let* ((src-block-num (org-export-get-ordinal
@@ -3563,6 +3564,7 @@ their Hugo site's config."
         ;; (message "ox-hugo src [dbg] line-num-p: %S" line-num-p)
         ;; (message "ox-hugo src [dbg] parameters: %S" parameters)
         ;; (message "ox-hugo src [dbg] code refs: %S" code-refs)
+        ;; (message "ox-hugo src [dbg] filename: %S" filename)
         ;; (message "ox-hugo src [dbg] code-attr-str: %S" code-attr-str)
 
         (when (and goldmarkp (not use-highlight-sc))
@@ -3586,12 +3588,18 @@ their Hugo site's config."
             ;; as the Hugo highlight shortcode will be used instead of
             ;; literally inserting the line numbers.
             (setq src-code (replace-regexp-in-string "^\\s-*[0-9]+\\s-\\{2\\}" "" src-code))))
-
         ;; (message "ox-hugo src [dbg] hl-lines: %S" hl-lines)
         (when hl-lines
           (if (org-string-nw-p code-attr-str)
               (setq code-attr-str (format "%s, hl_lines=%s" code-attr-str hl-lines))
             (setq code-attr-str (format "hl_lines=%s" hl-lines))))
+
+        ;; (message "ox-hugo src [dbg] code-attr-str before evaluating filename: %S" code-attr-str)
+        (when filename
+          (if (org-string-nw-p code-attr-str)
+              (setq code-attr-str (format "%s, filename=%s" code-attr-str filename))
+            (setq code-attr-str (format "filename=%s" filename))))
+        ;; (message "ox-hugo src [dbg] code-attr-str after evaluating filename: %S" code-attr-str)
 
         (when syntax-style
           (if (org-string-nw-p code-attr-str)
