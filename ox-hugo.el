@@ -3469,9 +3469,9 @@ their Hugo site's config."
          (parameters-str (org-element-property :parameters src-block))
          (parameters (org-babel-parse-header-arguments parameters-str))
          (is-fm-extra (cdr (assoc :front_matter_extra parameters))))
-    ;; (message "ox-hugo src [dbg] lang: %S" lang)
-    ;; (message "ox-hugo src [dbg] parameters: %S" parameters)
-    ;; (message "ox-hugo src [dbg] is-fm-extra: %S" is-fm-extra)
+    (message "ox-hugo src [dbg] lang: %S" lang)
+    (message "ox-hugo src [dbg] parameters: %S" parameters)
+    (message "ox-hugo src [dbg] is-fm-extra: %S" is-fm-extra)
 
     ;; Extra front matter.
     (cond
@@ -3564,7 +3564,7 @@ their Hugo site's config."
         ;; (message "ox-hugo src [dbg] line-num-p: %S" line-num-p)
         ;; (message "ox-hugo src [dbg] parameters: %S" parameters)
         ;; (message "ox-hugo src [dbg] code refs: %S" code-refs)
-        ;; (message "ox-hugo src [dbg] filename: %S" filename)
+        ;; (message "ox-hugo src [dbg] filename: %s" filename)
         ;; (message "ox-hugo src [dbg] code-attr-str: %S" code-attr-str)
 
         (when (and goldmarkp (not use-highlight-sc))
@@ -3594,12 +3594,12 @@ their Hugo site's config."
               (setq code-attr-str (format "%s, hl_lines=%s" code-attr-str hl-lines))
             (setq code-attr-str (format "hl_lines=%s" hl-lines))))
 
-        ;; (message "ox-hugo src [dbg] code-attr-str before evaluating filename: %S" code-attr-str)
+        ;; (message "ox-hugo src [dbg] code-attr-str before evaluating filename: %s" code-attr-str)
         (when filename
           (if (org-string-nw-p code-attr-str)
-              (setq code-attr-str (format "%s, filename=%s" code-attr-str filename))
-            (setq code-attr-str (format "filename=%s" filename))))
-        ;; (message "ox-hugo src [dbg] code-attr-str after evaluating filename: %S" code-attr-str)
+              (setq code-attr-str (format "%s, filename=%S" code-attr-str filename))
+            (setq code-attr-str (format "filename=%S" filename))))
+        ;; (message "ox-hugo src [dbg] code-attr-str after evaluating filename: %s" code-attr-str)
 
         (when syntax-style
           (if (org-string-nw-p code-attr-str)
